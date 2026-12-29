@@ -10,23 +10,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Your existing portfolio stylesheets & motion engine -->
-  <link rel="stylesheet" href="style.css?v=7" />
-  <link rel="stylesheet" href="studio.css?v=7" />
-  <link rel="stylesheet" href="motion.css?v=7" />
-  <script src="preferences.js?v=7"></script>
-  <script src="boot.js?v=7"></script>
-
   <style>
-    /* Full-width studio hub layout (matches portfolio.html vibe) */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.2), transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(56, 152, 255, 0.14), transparent 45%),
+        #080a14;
+      color: #f4f7ff;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Live background particles */
+    #bg-particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Full-width studio hub layout */
     .hub-shell {
       position: relative;
       z-index: 2;
       max-width: 1180px;
       margin: 0 auto;
       padding: 28px 24px 64px;
-      font-family: 'DM Sans', system-ui, sans-serif;
-      color: #f4f7ff;
     }
 
     /* Top Navbar */
@@ -37,8 +51,8 @@
       gap: 16px;
       padding: 12px 18px;
       margin-bottom: 42px;
-      background: rgba(12, 16, 30, 0.72);
-      border: 1px solid rgba(56, 152, 255, 0.22);
+      background: rgba(12, 16, 30, 0.78);
+      border: 1px solid rgba(56, 152, 255, 0.24);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-radius: 16px;
@@ -88,9 +102,7 @@
       transition: color 0.15s ease;
     }
 
-    .hub-nav-links a:hover {
-      color: #ffffff;
-    }
+    .hub-nav-links a:hover { color: #ffffff; }
 
     .hub-cta-sm {
       display: inline-flex;
@@ -152,9 +164,7 @@
       color: #f4f7ff;
     }
 
-    .hub-h1 span {
-      color: #3898ff;
-    }
+    .hub-h1 span { color: #3898ff; }
 
     .hub-desc {
       font-size: 1.02rem;
@@ -214,7 +224,7 @@
 
     /* Right Identity Card */
     .identity-card {
-      background: rgba(12, 16, 30, 0.78);
+      background: rgba(12, 16, 30, 0.8);
       border: 1px solid rgba(56, 152, 255, 0.28);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -302,9 +312,7 @@
       transition: background 0.15s ease;
     }
 
-    .uid-copy-btn:hover {
-      background: rgba(56, 152, 255, 0.34);
-    }
+    .uid-copy-btn:hover { background: rgba(56, 152, 255, 0.34); }
 
     /* Section Header */
     .hub-section-label {
@@ -314,4 +322,177 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #7cc4ff;
-      margin-
+      margin-bottom: 14px;
+    }
+
+    /* Social & Platform Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .bento-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: #f4f7ff;
+      background: rgba(12, 16, 30, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: #3898ff;
+      background: rgba(56, 152, 255, 0.12);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(56, 152, 255, 0.18);
+    }
+
+    .bento-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 152, 255, 0.14);
+      border: 1px solid rgba(56, 152, 255, 0.28);
+      color: #7cc4ff;
+      flex-shrink: 0;
+    }
+
+    .bento-icon svg { width: 20px; height: 20px; }
+
+    .bento-text { min-width: 0; flex: 1; }
+    .bento-text strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .bento-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: #96a8cc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bento-arrow { color: #7cc4ff; font-size: 1rem; opacity: 0.8; }
+
+    .hub-footer {
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #6b7fa6;
+    }
+
+    @media (max-width: 900px) {
+      .hub-hero { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .hub-nav-links { display: none; }
+      .bento-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+
+  <div class="hub-shell">
+    <!-- Top Studio Navbar -->
+    <header class="hub-nav">
+      <a class="hub-brand" href="portfolio.html">
+        <img src="profile.jpg" alt="BTrexOP" />
+        <span>
+          Bilal Kamran .
+          <small>VIDEO EDITOR</small>
+        </span>
+      </a>
+
+      <nav class="hub-nav-links" aria-label="Primary">
+        <a href="portfolio.html">Full Portfolio</a>
+        <a href="fiverr.html">Fiverr Gigs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <a class="hub-cta-sm" href="https://www.fiverr.com/btrexop" target="_blank" rel="noopener noreferrer">
+        Hire me ↗
+      </a>
+    </header>
+
+    <!-- Split Editorial Hero -->
+    <section class="hub-hero">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          BILAL KAMRAN &nbsp;/&nbsp; BTREXOP
+        </div>
+        <h1 class="hub-h1">
+          Content Creator &amp; <span>Freelance</span> Video Editor.
+        </h1>
+        <p class="hub-desc">
+          Based in Pakistan, working remote worldwide. I turn raw footage and gaming highlights into high-energy YouTube edits, Shorts, Reels, and motion graphics.
+        </p>
+        <div class="hub-actions">
+          <a class="btn-primary-lg" href="portfolio.html">Open Full Portfolio ↗</a>
+          <a class="btn-ghost-lg" href="mailto:bilalkamran03106193558@gmail.com">Gmail Inquiry</a>
+        </div>
+      </div>
+
+      <aside class="identity-card">
+        <img class="identity-avatar" src="profile.jpg" alt="BTrexOP Logo" />
+        <div class="identity-name">Bilal Kamran</div>
+        <div class="identity-meta">BTrexOP • Creator / Editor</div>
+        <div class="uid-strip">
+          <div>
+            <small>Free Fire UID</small>
+            <strong id="ff-uid">12179548392</strong>
+          </div>
+          <button class="uid-copy-btn" id="copy-uid-btn" type="button" onclick="copyUID()">Copy</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Channels & Links Bento Grid -->
+    <div class="hub-section-label">01 / CONNECT &amp; EXPLORE</div>
+    <section class="bento-grid">
+      <a class="bento-card" href="https://www.youtube.com/@btrexop789" target="_blank" rel="noopener noreferrer">
+        <div class="bento-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </div>
+        <div class="bento-text">
+          <strong>YouTube</strong>
+          <span>@btrexop789</span>
+        </div>
+        <span class="bento-arrow">↗</span>
+      </a>
+
+      <a class="bento-card" href="https://www.instagram.com/btrexop9/" target="_blank" rel="noopener noreferrer">
+        <div class="bento-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </div>
+        <div class="bento-text">
+          <strong>Instagram</strong>
+          <span>@btrexop9</span>
+        </div>
+        <span class="bento-arrow">↗</span>
+      </a>
+
+      <a class="bento-card" href
