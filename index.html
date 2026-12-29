@@ -32,6 +32,122 @@
       overflow-x: hidden;
     }
 
+    /* ===== Exact Starting Screen (matches your portfolio) ===== */
+    #intro-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #080912;
+      background-image:
+        linear-gradient(rgba(167, 139, 250, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(167, 139, 250, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #intro-loader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-ring-wrap {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-outer-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(167, 139, 250, 0.14);
+      border-left-color: rgba(196, 181, 253, 0.75);
+      animation: loaderSpin 1.8s linear infinite;
+    }
+
+    .loader-inner-ring {
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: transparent;
+      overflow: hidden;
+      box-shadow: 0 0 28px rgba(167, 139, 250, 0.22);
+    }
+
+    .loader-inner-ring::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #f0abfc 0%, #c026d3 55%, transparent 80%);
+      filter: blur(2px);
+    }
+
+    .loader-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .loader-title span { color: #a5b4fc; }
+
+    .loader-sub {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-top: -10px;
+    }
+
+    .loader-bar-track {
+      width: 240px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8b5cf6, #c084fc, #67e8f9);
+      box-shadow: 0 0 10px rgba(167, 139, 250, 0.75);
+      animation: loaderProgress 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes loaderSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes loaderProgress {
+      0%   { width: 0%; }
+      45%  { width: 58%; }
+      100% { width: 100%; }
+    }
+
     /* Subtle grid background */
     .grid-bg {
       position: fixed;
@@ -61,7 +177,7 @@
       height: 28px;
       border-radius: 50%;
       pointer-events: none;
-      z-index: 9999;
+      z-index: 9998;
       background: radial-gradient(circle, rgba(167, 139, 250, 0.9) 0%, rgba(139, 92, 246, 0.28) 55%, transparent 75%);
       transform: translate(-50%, -50%);
       filter: blur(2px);
@@ -75,7 +191,7 @@
       height: 8px;
       border-radius: 50%;
       pointer-events: none;
-      z-index: 9999;
+      z-index: 9998;
       background: #c4b5fd;
       box-shadow: 0 0 12px rgba(167, 139, 250, 0.95);
       transform: translate(-50%, -50%);
@@ -287,7 +403,8 @@
       position: relative;
       z-index: 2;
       animation: floatY 4.5s ease-in-out infinite;
-      transition: transform 0.15s ease-out;
+      transform-style: preserve-3d;
+      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .avatar-frame {
@@ -518,6 +635,19 @@
   </style>
 </head>
 <body>
+  <!-- Exact Starting / Loading Screen -->
+  <div id="intro-loader" aria-hidden="true">
+    <div class="loader-ring-wrap">
+      <div class="loader-outer-ring"></div>
+      <div class="loader-inner-ring"></div>
+    </div>
+    <div class="loader-title">BILAL <span>KAMRAN</span></div>
+    <div class="loader-sub">VIDEO EDITOR &nbsp;/&nbsp; BTREXOP</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="ambient-glow" aria-hidden="true"></div>
   <div id="cursor-aura" aria-hidden="true"></div>
@@ -728,6 +858,15 @@
   </footer>
 
   <script>
+    // Hide starting screen after progress bar completes
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('intro-loader');
+      if (loader) {
+        setTimeout(() => loader.classList.add('hide'), 1850);
+      }
+    });
+
+    // Copy helper for Free Fire UID & Discord ID
     function copyText(id, btn) {
       const value = document.getElementById(id).textContent.trim();
       navigator.clipboard.writeText(value).then(() => {
@@ -743,16 +882,16 @@
       });
     }
 
+    // Pause / Resume marquee
     function toggleMarquee(btn) {
       const m = document.getElementById('marquee');
       m.classList.toggle('paused');
       btn.textContent = m.classList.contains('paused') ? '▶' : 'II';
     }
 
-    // Cursor glow + trailing dot + subtle 3D logo tilt
+    // Smooth purple glow + trailing dot under mouse cursor
     const aura = document.getElementById('cursor-aura');
     const dot = document.getElementById('cursor-dot');
-    const avatarTilt = document.getElementById('avatar-tilt');
     let mx = window.innerWidth / 2, my = window.innerHeight / 2;
     let ax = mx, ay = my, dx = mx, dy = my;
 
@@ -761,9 +900,6 @@
       my = e.clientY;
       aura.style.opacity = '1';
       dot.style.opacity = '1';
-      const rx = ((e.clientY / window.innerHeight) - 0.5) * -14;
-      const ry = ((e.clientX / window.innerWidth) - 0.5) * 14;
-      avatarTilt.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
     });
 
     function animateCursor() {
@@ -778,6 +914,29 @@
       requestAnimationFrame(animateCursor);
     }
     animateCursor();
+
+    // Heavy 3D bend effect on the hero logo (presses down where the mouse is)
+    const avatarStage = document.getElementById('hero-right');
+    const tiltEl = document.getElementById('avatar-tilt');
+
+    if (avatarStage && tiltEl) {
+      avatarStage.addEventListener('mousemove', (e) => {
+        const rect = tiltEl.getBoundingClientRect();
+        const x = e.clientX - (rect.left + rect.width / 2);
+        const y = e.clientY - (rect.top + rect.height / 2);
+        const rotateY = (x / (rect.width / 2)) * 22;
+        const rotateX = -(y / (rect.height / 2)) * 22;
+        tiltEl.style.animation = 'none';
+        tiltEl.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(0.95)`;
+      });
+
+      avatarStage.addEventListener('mouseleave', () => {
+        tiltEl.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) scale(1)';
+        setTimeout(() => {
+          tiltEl.style.animation = 'floatY 4.5s ease-in-out infinite';
+        }, 180);
+      });
+    }
 
     // Scroll parallax (upper elements drift outward)
     const heroLeft = document.getElementById('hero-left');
