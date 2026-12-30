@@ -5,7 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#0b0d17" />
   <title>Bilal Kamran (BTrexOP) — Official Hub &amp; Portfolio</title>
+
+  <!-- Open Graph / Social Preview Tags -->
+  <meta name="description" content="Content creator and freelance video editor. YouTube editing, Shorts, Reels, gaming montages, and Raw vs Edit showcases." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://btrexop.cv/" />
+  <meta property="og:title" content="Bilal Kamran (BTrexOP) — Video Editor &amp; Content Creator" />
+  <meta property="og:description" content="Turning ideas into visual experiences. View my portfolio, Raw vs Edit showcase, Fiverr gigs, and social links." />
+  <meta property="og:image" content="https://btrexop.cv/profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bilal Kamran (BTrexOP) — Video Editor &amp; Content Creator" />
+  <meta name="twitter:description" content="Turning ideas into visual experiences. View my portfolio, Raw vs Edit showcase, Fiverr gigs, and social links." />
+  <meta name="twitter:image" content="https://btrexop.cv/profile.jpg" />
+
+  <!-- Preload profile image for instant preloader display -->
+  <link rel="preload" as="image" href="profile.jpg" />
   <link rel="icon" href="profile.ico" type="image/x-icon" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -22,6 +38,7 @@
       --pink: #d946ef;
       --text: #f5f3ff;
       --muted: #9ca3af;
+      --green: #22c55e;
     }
 
     html, body {
@@ -30,6 +47,7 @@
       color: var(--text);
       font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
+      scroll-behavior: smooth;
     }
 
     /* ===== Starting Screen / Preloader ===== */
@@ -165,7 +183,7 @@
         radial-gradient(circle at 82% 72%, rgba(217, 70, 239, 0.11), transparent 42%);
     }
 
-    /* Mouse cursor glow + trailing dot */
+    /* Mouse cursor glow + trailing dot (hidden on touch/mobile) */
     #cursor-aura {
       position: fixed;
       width: 28px;
@@ -193,27 +211,37 @@
       opacity: 0;
     }
 
+    @media (hover: none), (pointer: coarse) {
+      #cursor-aura, #cursor-dot {
+        display: none !important;
+      }
+    }
+
     .shell {
       position: relative;
       z-index: 2;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 22px 24px 0;
+      padding: 18px 24px 0;
     }
 
-    /* Top Pill Navbar */
+    /* Sticky Top Pill Navbar */
     .nav {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       padding: 10px 16px;
       margin-bottom: 44px;
-      background: rgba(16, 18, 34, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(16, 18, 34, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .brand {
@@ -276,17 +304,28 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #c4b5fd;
-      background: rgba(139, 92, 246, 0.12);
-      border: 1px solid rgba(167, 139, 250, 0.25);
+      color: #d1fae5;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 20px;
     }
 
-    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lavender); box-shadow: 0 0 8px var(--lavender); }
+    @keyframes statusPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      50%      { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: statusPulse 2s ease-in-out infinite;
+    }
 
     .hero h1 {
       font-family: 'Outfit', sans-serif;
@@ -394,7 +433,6 @@
       animation: spinSlow 36s linear infinite;
     }
 
-    /* Orbiting glowing dots on the hero circles */
     .orbit-dot {
       position: absolute;
       width: 9px;
@@ -642,7 +680,7 @@
   </style>
 </head>
 <body>
-  <!-- Starting / Loading Screen (with profile.jpg centered inside the ring) -->
+  <!-- Starting / Loading Screen (plays once per session) -->
   <div id="intro-loader" aria-hidden="true">
     <div class="loader-ring-wrap">
       <div class="loader-outer-ring"></div>
@@ -663,7 +701,7 @@
   <div id="cursor-dot" aria-hidden="true"></div>
 
   <div class="shell">
-    <!-- Top Pill Navbar -->
+    <!-- Sticky Top Pill Navbar -->
     <header class="nav">
       <a class="brand" href="portfolio.html">
         <img src="profile.jpg" alt="BTrexOP" />
@@ -690,7 +728,7 @@
       <div class="hero-left" id="hero-left">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          BILAL KAMRAN &nbsp;/&nbsp; BTREXOP
+          Available for work &nbsp;·&nbsp; BTREXOP
         </div>
         <h1>
           Turning ideas<br />
@@ -867,18 +905,24 @@
   </footer>
 
   <script>
-    // Hide starting screen after progress bar completes
-    window.addEventListener('load', () => {
+    // Skip preloader on repeat visits in the same session
+    (function () {
       const loader = document.getElementById('intro-loader');
-      if (loader) {
-        setTimeout(() => loader.classList.add('hide'), 1850);
+      if (!loader) return;
+      if (sessionStorage.getItem('btrexop_intro_seen') === '1') {
+        loader.style.display = 'none';
+      } else {
+        sessionStorage.setItem('btrexop_intro_seen', '1');
+        window.addEventListener('load', () => {
+          setTimeout(() => loader.classList.add('hide'), 1850);
+        });
       }
-    });
+    })();
 
-    // Copy helper for Free Fire UID & Discord ID
+    // Copy helper with mobile fallback
     function copyText(id, btn) {
       const value = document.getElementById(id).textContent.trim();
-      navigator.clipboard.writeText(value).then(() => {
+      const showCopied = () => {
         const old = btn.textContent;
         btn.textContent = 'Copied!';
         btn.style.background = 'rgba(34, 197, 94, 0.25)';
@@ -888,7 +932,26 @@
           btn.style.background = '';
           btn.style.borderColor = '';
         }, 1600);
-      });
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(showCopied).catch(() => fallbackCopy(value, showCopied));
+      } else {
+        fallbackCopy(value, showCopied);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
     }
 
     // Pause / Resume marquee
@@ -898,31 +961,33 @@
       btn.textContent = m.classList.contains('paused') ? '▶' : 'II';
     }
 
-    // Smooth purple glow + trailing dot under mouse cursor
-    const aura = document.getElementById('cursor-aura');
-    const dot = document.getElementById('cursor-dot');
-    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-    let ax = mx, ay = my, dx = mx, dy = my;
+    // Smooth purple glow + trailing dot (only on non-touch devices)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const aura = document.getElementById('cursor-aura');
+      const dot = document.getElementById('cursor-dot');
+      let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+      let ax = mx, ay = my, dx = mx, dy = my;
 
-    window.addEventListener('mousemove', (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      aura.style.opacity = '1';
-      dot.style.opacity = '1';
-    });
+      window.addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        aura.style.opacity = '1';
+        dot.style.opacity = '1';
+      });
 
-    function animateCursor() {
-      ax += (mx - ax) * 0.14;
-      ay += (my - ay) * 0.14;
-      dx += (mx - dx) * 0.08;
-      dy += (my - dy) * 0.08;
-      aura.style.left = ax + 'px';
-      aura.style.top = ay + 'px';
-      dot.style.left = dx + 'px';
-      dot.style.top = dy + 'px';
-      requestAnimationFrame(animateCursor);
+      function animateCursor() {
+        ax += (mx - ax) * 0.14;
+        ay += (my - ay) * 0.14;
+        dx += (mx - dx) * 0.08;
+        dy += (my - dy) * 0.08;
+        aura.style.left = ax + 'px';
+        aura.style.top = ay + 'px';
+        dot.style.left = dx + 'px';
+        dot.style.top = dy + 'px';
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
     }
-    animateCursor();
 
     // Subtle heavy 3D bend effect on the hero logo
     const avatarStage = document.getElementById('hero-right');
